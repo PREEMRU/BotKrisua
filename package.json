@@ -1,0 +1,22 @@
+{
+  "name": "botkrisua",
+  "productName": "BotKrisua",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Локальное приложение для откликов на hh.ru",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "browser:install": "playwright install chromium",
+    "start": "npm run build && electron .",
+    "test": "npm run build && node --test"
+  },
+  "dependencies": {
+    "playwright": "1.65.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "electron": "45.6.1",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>BotKrisua</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./dashboard.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">B</span>
+      <span>BotKrisua</span>
+      <span class="site">hh.ru</span>
+    </div>
+    <div class="account">
+      <span id="browser-status" class="browser-status" data-open="false">Браузер закрыт</span>
+      <button id="browser" type="button" class="secondary">Войти на hh.ru</button>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Отклики на вакансии</h1>
+      <p>Настройте поиск и следите за обработкой вакансий в журнале.</p>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div class="workspace">
+      <section class="config" aria-labelledby="filters-title">
+        <h2 id="filters-title">Фильтры и отклик</h2>
+        <form id="settings">
+          <fieldset id="fields">
+            <label>Ссылка на поиск hh.ru
+              <input name="searchUrl" type="url" maxlength="4096" placeholder="https://hh.ru/search/vacancy?…" aria-describedby="search-hint">
+            </label>
+            <p class="hint" id="search-hint">Можно вставить ссылку с любыми фильтрами hh.ru или задать условия ниже.</p>
+            <fieldset id="quick-filters" class="quick">
+              <label>Ключевые слова <input name="query" maxlength="300" placeholder="Например, DevOps"></label>
+              <label>Зарплата от, ₽ <input name="salary" type="number" min="0" max="100000000" placeholder="0"></label>
+              <label class="checkbox"><input name="remote" type="checkbox"> Только удалённая работа</label>
+            </fieldset>
+            <div class="form-divider"></div>
+            <label>Название резюме
+              <input name="resume" maxlength="300" placeholder="Точное название в hh.ru" aria-describedby="resume-hint">
+            </label>
+            <p class="hint" id="resume-hint">Если hh.ru покажет выбор, бот найдёт резюме по названию. Для отклика в один клик используется резюме, выбранное на сайте.</p>
+            <label>Сопроводительное письмо
+              <textarea name="letter" rows="2" maxlength="3000" placeholder="Добавляется, если в отклике есть поле"></textarea>
+            </label>
+            <div class="pair">
+              <label>Проверка, мин <input name="interval" type="number" min="1" max="120" required></label>
+              <label>Попыток в день <input name="dailyLimit" type="number" min="1" max="200" required></label>
+            </div>
+            <label class="checkbox preview"><input name="preview" type="checkbox"> Только поиск, без отправки</label>
+          </fieldset>
+        </form>
+      </section>
+      <section class="activity" aria-labelledby="activity-title">
+        <div class="run" aria-live="polite">
+          <div>
+            <p id="phase" class="status" data-phase="idle">Ожидание запуска</p>
+            <p id="message">Задайте фильтры, чтобы начать поиск.</p>
+          </div>
+          <div class="run-actions">
+            <span id="limit" class="quota">0 / 10 сегодня</span>
+            <button type="submit" form="settings" class="primary" id="start">Запустить поиск</button>
+            <button type="button" class="secondary" id="stop" hidden>Остановить</button>
+          </div>
+        </div>
+        <section id="assist" class="assist" aria-labelledby="assist-title" hidden>
+          <h3 id="assist-title"></h3>
+          <p id="assist-description"></p>
+          <div class="assist-controls">
+            <button id="continue" type="button" class="primary">Продолжить</button>
+            <button id="show" type="button" class="secondary">Открыть браузер</button>
+            <button id="skip" type="button" class="secondary">Пропустить</button>
+          </div>
+        </section>
+        <div class="activity-heading">
+          <h2 id="activity-title">Журнал вакансий</h2>
+          <span id="total" class="count">0 записей</span>
+        </div>
+        <div class="filters" role="group" aria-label="Фильтр журнала">
+          <button type="button" data-filter="all" aria-pressed="true">Все <span>0</span></button>
+          <button type="button" data-filter="review" aria-pressed="false">Проверить <span>0</span></button>
+          <button type="button" data-filter="sent" aria-pressed="false">Отправлены <span>0</span></button>
+        </div>
+        <div class="log">
+          <div id="empty" class="empty">
+            <span class="empty-mark" aria-hidden="true"></span>
+            <h3>Вакансий пока нет</h3>
+            <p>Подходящие вакансии появятся здесь после запуска поиска.</p>
+          </div>
+          <ul id="entries" class="entries" aria-label="Вакансии" hidden></ul>
+          <p id="history-cap" class="history-cap" hidden>Показаны последние 250 записей. Журнал помнит все вакансии.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <template id="entry-template">
+    <li class="entry">
+      <div class="entry-main">
+        <button type="button" class="vacancy-title"></button>
+        <span class="employer"></span>
+        <span class="detail"></span>
+      </div>
+      <div class="entry-meta">
+        <span class="entry-status"></span>
+        <time></time>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
