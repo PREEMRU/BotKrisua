@@ -8,7 +8,7 @@ type Outcome = { status: 'sent' | 'already' | 'skipped' | 'review'; note: string
 type Submit = { button: Locator; key: string };
 
 const resumeUrl = 'https://hh.ru/applicant/resumes';
-const confirmation = /^(Отклик отправлен[.!]?|Вы уже откликнулись[.!]?|Вы откликнулись[.!]?|Вы уже откликались на эту вакансию[.!]?)$/i;
+const confirmation = /^(Отклик отправлен[.!]?|Вы уже откликнулись[.!]?|Вы\s+откликнулись[.!]?|Вы уже откликались на эту вакансию[.!]?)$/i;
 const sendText = /^(Отправить( отклик| ответы| анкету)?|Откликнуться)$/i;
 
 async function visible(locator: Locator): Promise<Locator | undefined> {
@@ -110,7 +110,7 @@ export class HhBrowser {
       const { page, status } = await this.go(resumeUrl);
       if (!await this.clearChallenge(page, assist, check)) throw new Error('Вход отменён.');
       const current = hhUrl(page.url());
-      if (current.pathname.startsWith('/applicant/resumes') && !await visible(page.locator('[data-qa~="mainmenu_loginButton"]')) &&
+      if ((current.pathname.startsWith('/applicant/resumes') || /^\/applicant\/profile\/me\/?$/.test(current.pathname)) && !await visible(page.locator('[data-qa~="mainmenu_loginButton"]')) &&
           !(status && status >= 400)) return;
       if (await assist(this.prompt('login')) === 'skip') throw new Error('Вход отменён.');
     }

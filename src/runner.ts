@@ -149,7 +149,7 @@ export class Runner {
             throw error;
           }
           this.changed();
-          await delay(1100, undefined, { signal });
+          await delay(60000, undefined, { signal });
         }
         url = result.next;
       }
